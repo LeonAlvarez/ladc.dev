@@ -1,0 +1,48 @@
+---
+import SiteFooter from '../components/SiteFooter.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  showFooter?: boolean;
+  showMain?: boolean;
+}
+
+const {
+  title,
+  description,
+  showFooter = true,
+  showMain = true,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/extra.css" />
+  </head>
+  <body
+    class="__variable_36bd41 bg-gray-50 font-inter tracking-tight text-gray-900 antialiased"
+  >
+    <div
+      class="flex min-h-screen flex-col overflow-hidden supports-[overflow:clip]:overflow-clip"
+    >
+      {showMain ? (
+        <main class="grow">
+          <slot />
+        </main>
+      ) : (
+        <slot />
+      )}
+      {showFooter && <SiteFooter />}
+    </div>
+    <script>
+      import '../scripts/site.js';
+    </script>
+  </body>
+</html>
