@@ -1,0 +1,9 @@
+---
+import Layout from '../layouts/Layout.astro';
+import homeMainHtml from '../fragments/home-main.html?raw';
+import { site } from '../data/posts';
+---
+
+<Layout title={site.title} description={site.description}>
+  <Fragment set:html={homeMainHtml} />
+</Layout>

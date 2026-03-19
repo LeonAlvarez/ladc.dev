@@ -1,0 +1,8 @@
+---
+import Layout from '../layouts/Layout.astro';
+import aboutMainHtml from '../fragments/about-main.html?raw';
+---
+
+<Layout title="About - Simple" description="Page description">
+  <Fragment set:html={aboutMainHtml} />
+</Layout>
