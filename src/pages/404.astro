@@ -1,0 +1,8 @@
+---
+import Layout from '../layouts/Layout.astro';
+import notFoundBodyHtml from '../fragments/404-body.html?raw';
+---
+
+<Layout title="LADC | FullStack Developer" showFooter={false} showMain={false}>
+  <Fragment set:html={notFoundBodyHtml} />
+</Layout>
