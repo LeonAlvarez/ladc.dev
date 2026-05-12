@@ -1,0 +1,37 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import postPrefixHtml from '../../fragments/post-prefix.html?raw';
+import postBodyHtml from '../../fragments/post-body.html?raw';
+import postBottomHtml from '../../fragments/post-bottom.html?raw';
+import { posts } from '../../data/posts';
+
+export function getStaticPaths() {
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+---
+
+<Layout title={post.title} description={post.description}>
+  <Fragment set:html={postPrefixHtml} />
+  <h1 class="mb-5 text-5xl font-bold">{post.title}</h1>
+  <div class="flex items-center gap-3">
+    <img
+      class="rounded-full"
+      src={post.authorImage}
+      width="32"
+      height="32"
+      alt={post.author}
+    />
+    <div class="text-sm text-gray-500">
+      {post.author} · <span class="text-gray-700"
+        ><time datetime={post.dateISO}>{post.dateDisplay}</time></span
+      >
+    </div>
+  </div>
+  <Fragment set:html={postBodyHtml} />
+  <Fragment set:html={postBottomHtml} />
+</Layout>
