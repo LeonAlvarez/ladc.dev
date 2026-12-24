@@ -1,0 +1,17 @@
+# Permanent redirects for legacy Next.js blog URLs
+/blog/create-and-deploy-a-blog-with-simple /blog/ 301
+/blog/create-and-deploy-a-blog-with-simple/ /blog/ 301
+/blog/getting-started-with-nextjs /blog/ 301
+/blog/getting-started-with-nextjs/ /blog/ 301
+/blog/how-to-identify-high-intent-leads /blog/ 301
+/blog/how-to-identify-high-intent-leads/ /blog/ 301
+/blog/why-we-think-simple-is-good-for-developers /blog/ 301
+/blog/why-we-think-simple-is-good-for-developers/ /blog/ 301
+/blog/getting-started-with-vuejs-and-stripe /blog/ 301
+/blog/getting-started-with-vuejs-and-stripe/ /blog/ 301
+/blog/how-to-work-with-friendly-apis /blog/ 301
+/blog/how-to-work-with-friendly-apis/ /blog/ 301
+/blog/introducing-the-testing-field-guide /blog/ 301
+/blog/introducing-the-testing-field-guide/ /blog/ 301
+/blog/community-digest-summer-edition /blog/ 301
+/blog/community-digest-summer-edition/ /blog/ 301
