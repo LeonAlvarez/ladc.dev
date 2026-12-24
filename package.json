@@ -2,7 +2,7 @@
   "name": "ladc.dev",
   "private": true,
   "description": "My personal site with Astro",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "type": "module",
   "author": "LeonAlvarez <leon@leon-design.es>",
   "license": "MIT",

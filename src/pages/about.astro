@@ -1,8 +1,233 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import aboutMainHtml from '../fragments/about-main.html?raw';
+import { site } from '../data/posts';
+
+const focus = [
+  {
+    title: 'Product engineering',
+    body: 'From first prototype to production, I help turn an idea into a maintainable web product without slowing the team down.',
+  },
+  {
+    title: 'Backend & APIs',
+    body: 'Typed Node.js services, sensible data models, and clear boundaries between business logic and infrastructure.',
+  },
+  {
+    title: 'AI & automation',
+    body: 'Practical AI features and automations that remove repetitive work and are safe to use when something goes wrong.',
+  },
+  {
+    title: 'Frontend performance',
+    body: 'Fast, accessible interfaces built with React, Next.js, Astro, and a bias toward less JavaScript when static HTML will do.',
+  },
+];
+
+const principles = [
+  'Start with the smallest version that solves the real problem.',
+  'Keep architecture boring where boring means easy to change.',
+  'Write code for the next person who has to read it.',
+  'Measure the outcome, not just the number of features shipped.',
+];
 ---
 
-<Layout title="About - Simple" description="Page description">
-  <Fragment set:html={aboutMainHtml} />
+<Layout
+  title="About — León Alvarez"
+  description="Full-stack developer with 8 years of experience building web products, backend systems, and practical AI integrations."
+>
+  <section class="relative">
+    <div
+      class="pointer-events-none absolute left-1/2 top-0 -z-10 -translate-x-1/2 transform"
+      aria-hidden="true"
+    >
+      <img
+        alt=""
+        fetchpriority="high"
+        width="768"
+        height="438"
+        decoding="async"
+        class="max-w-none"
+        src="/media/stripes.39fe7903.svg"
+      />
+    </div>
+    <div
+      class="pointer-events-none absolute -top-32 left-1/2 ml-[580px] -translate-x-1/2"
+      aria-hidden="true"
+    >
+      <div
+        class="h-80 w-80 rounded-full bg-gradient-to-tr from-blue-500 opacity-50 blur-[160px]"
+      >
+      </div>
+    </div>
+
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="pb-12 pt-16 md:pb-20 md:pt-24">
+        <div class="mx-auto max-w-3xl text-center">
+          <p class="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-blue-600">
+            About me
+          </p>
+          <h1 class="mb-5 text-5xl font-bold md:text-6xl">
+            Hi, I&apos;m León. I build web products end to end.
+          </h1>
+          <p class="text-xl text-gray-600">
+            A full-stack developer with 8 years of experience helping companies
+            ship digital products, simplify their backends, and turn ideas into
+            reliable software.
+          </p>
+          <div class="mt-8 flex flex-wrap justify-center gap-3">
+            <a
+              class="btn bg-gradient-to-t from-blue-600 to-blue-500 bg-[length:100%_100%] bg-[bottom] text-white shadow hover:bg-[length:100%_150%]"
+              href="mailto:leon@leon-design.es"
+            >
+              Get in touch
+            </a>
+            <a
+              class="btn bg-white text-gray-800 shadow hover:bg-gray-50"
+              href="/blog"
+            >
+              Read the blog
+            </a>
+          </div>
+        </div>
+
+        <dl
+          class="mx-auto mt-14 grid max-w-4xl gap-4 sm:grid-cols-2 lg:grid-cols-4"
+        >
+          <div class="rounded-2xl bg-white p-5 text-center shadow-lg shadow-black/[0.03] border border-gray-100">
+            <dt class="text-sm text-gray-500">Experience</dt>
+            <dd class="mt-1 text-3xl font-bold text-gray-900">8+ years</dd>
+          </div>
+          <div class="rounded-2xl bg-white p-5 text-center shadow-lg shadow-black/[0.03] border border-gray-100">
+            <dt class="text-sm text-gray-500">Focus</dt>
+            <dd class="mt-1 text-3xl font-bold text-gray-900">Full-stack</dd>
+          </div>
+          <div class="rounded-2xl bg-white p-5 text-center shadow-lg shadow-black/[0.03] border border-gray-100">
+            <dt class="text-sm text-gray-500">Backend</dt>
+            <dd class="mt-1 text-3xl font-bold text-gray-900">
+              TS · Go · Rust
+            </dd>
+          </div>
+          <div class="rounded-2xl bg-white p-5 text-center shadow-lg shadow-black/[0.03] border border-gray-100">
+            <dt class="text-sm text-gray-500">Frontend</dt>
+            <dd class="mt-1 text-3xl font-bold text-gray-900">
+              React · Astro
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-gray-200/70 bg-white/60">
+    <div class="mx-auto max-w-5xl px-4 py-14 sm:px-6 md:py-20">
+      <div class="grid gap-10 md:grid-cols-12 md:gap-12">
+        <div class="md:col-span-4">
+          <h2 class="text-3xl font-bold">My story</h2>
+          <p class="mt-3 text-gray-600">
+            Close to the product, comfortable across the stack.
+          </p>
+        </div>
+        <div class="space-y-5 text-lg text-gray-600 md:col-span-8">
+          <p>
+            I started building for the web because I liked seeing an idea become
+            something people could actually use. That hasn&apos;t changed. What
+            has changed is the range of problems I enjoy solving: from a clean
+            marketing site that loads instantly to an API that stays predictable
+            as a product grows.
+          </p>
+          <p>
+            Today I work mostly with TypeScript on the backend using Node.js,
+            Hono, or Fastify, and with React, Next.js, Astro, and Tailwind on the
+            frontend. I also work with Rust, Go, PHP, and Web3 tooling when a
+            project calls for it, and I&apos;m comfortable around relational and
+            document databases, queues, websockets, and cloud infrastructure.
+          </p>
+          <p>
+            I care about software that is easy to understand six months later:
+            clear boundaries, small modules, good defaults, and just enough
+            process to keep everyone aligned. Most of the value I add comes from
+            helping a team focus on the next useful thing instead of carrying
+            unnecessary complexity.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative">
+    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20">
+      <div class="mx-auto max-w-3xl text-center">
+        <h2 class="mb-4 text-3xl font-bold md:text-4xl">
+          What I can help with
+        </h2>
+        <p class="text-lg text-gray-600">
+          A few areas where I do my best work with startups and product teams.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-6 sm:grid-cols-2">
+        {
+          focus.map((item) => (
+            <article class="rounded-2xl bg-white p-6 shadow-lg shadow-black/[0.03] border border-gray-100">
+              <h3 class="mb-2 text-lg font-bold text-gray-900">{item.title}</h3>
+              <p class="text-gray-600">{item.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-gray-200/70 bg-gray-900">
+    <div class="mx-auto max-w-5xl px-4 py-14 sm:px-6 md:py-20">
+      <div class="grid gap-10 md:grid-cols-12">
+        <div class="md:col-span-5">
+          <h2 class="text-3xl font-bold text-gray-100 md:text-4xl">
+            How I like to work
+          </h2>
+          <p class="mt-4 text-gray-400">
+            Good collaboration is mostly about making the next step obvious.
+          </p>
+        </div>
+        <ul class="space-y-4 md:col-span-7">
+          {
+            principles.map((principle) => (
+              <li class="flex items-start gap-3 text-gray-200">
+                <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-500/20 text-xs font-bold text-blue-300">
+                  ✓
+                </span>
+                <span>{principle}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative">
+    <div class="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 md:py-24">
+      <h2 class="mb-4 text-3xl font-bold md:text-4xl">
+        Have a project in mind?
+      </h2>
+      <p class="mx-auto mb-8 max-w-2xl text-lg text-gray-600">
+        Tell me what you&apos;re building and where it&apos;s stuck. I read every
+        message and usually reply within a couple of days.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a
+          class="btn bg-gradient-to-t from-blue-600 to-blue-500 bg-[length:100%_100%] bg-[bottom] text-white shadow hover:bg-[length:100%_150%]"
+          href={`mailto:${site.email}`}
+        >
+          Email me
+        </a>
+        <a
+          class="btn bg-white text-gray-800 shadow hover:bg-gray-50"
+          href={site.social.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Connect on LinkedIn
+        </a>
+      </div>
+    </div>
+  </section>
 </Layout>

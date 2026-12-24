@@ -1,0 +1,42 @@
+---
+const pathname = Astro.url.pathname;
+const isActive = (href: string) => {
+  if (href === '/') return pathname === '/';
+  if (href.startsWith('/#')) return false;
+  if (href === '/blog/') return pathname.startsWith('/blog');
+  return pathname === href || pathname === `${href}/`;
+};
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/about/', label: 'About' },
+  { href: '/blog/', label: 'Blog' },
+];
+---
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-brand" href="/" aria-label="ladc.dev — home">
+      <img
+        class="site-brand__avatar"
+        src="/media/ladc.ab068043.jpg"
+        alt=""
+        width="32"
+        height="32"
+      />
+      <span class="site-brand__name">ladc.dev</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary navigation">
+      {links.map((link) => (
+        <a
+          class:list={['site-nav__link', { 'is-active': isActive(link.href) }]}
+          href={link.href}
+          aria-current={isActive(link.href) ? 'page' : undefined}
+        >
+          {link.label}
+        </a>
+      ))}
+      <a class="site-nav__cta" href="mailto:leon@leon-design.es">Let&apos;s talk</a>
+    </nav>
+  </div>
+</header>
