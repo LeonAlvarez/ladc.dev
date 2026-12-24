@@ -1,8 +1,78 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import notFoundBodyHtml from '../fragments/404-body.html?raw';
 ---
 
-<Layout title="LADC | FullStack Developer" showFooter={false} showMain={false}>
-  <Fragment set:html={notFoundBodyHtml} />
+<Layout
+  title="Page not found — ladc.dev"
+  description="The page you were looking for doesn't exist."
+  noIndex
+  showFooter={false}
+>
+  <section class="relative overflow-hidden">
+    <div
+      class="pointer-events-none absolute bottom-0 left-1/2 -z-10 -mb-64 -translate-x-1/2"
+      aria-hidden="true"
+    >
+      <svg
+        width="1360"
+        height="578"
+        viewBox="0 0 1360 578"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <linearGradient
+            x1="50%"
+            y1="0%"
+            x2="50%"
+            y2="100%"
+            id="illustration-01"
+          >
+            <stop stop-color="#FFF" offset="0%"></stop>
+            <stop stop-color="#EAEAEA" offset="77.402%"></stop>
+            <stop stop-color="#DFDFDF" offset="100%"></stop>
+          </linearGradient>
+        </defs>
+        <g fill="url(#illustration-01)" fill-rule="evenodd">
+          <circle cx="1232" cy="128" r="128"></circle>
+          <circle cx="155" cy="443" r="64"></circle>
+        </g>
+      </svg>
+    </div>
+
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div
+        class="mx-auto flex max-w-3xl flex-col items-center justify-center py-24 text-center md:py-32"
+      >
+        <p
+          class="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-blue-600"
+        >
+          404
+        </p>
+        <h1 class="mb-4 text-5xl font-bold">
+          Oh, no! You stumbled upon a rarity.
+        </h1>
+        <p class="mb-8 max-w-xl text-lg text-gray-600">
+          The page you were looking for moved, changed its name, or never
+          existed. Try starting from one of these.
+        </p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <a class="btn bg-blue-600 text-white hover:bg-blue-700" href="/">
+            Go back home
+          </a>
+          <a
+            class="btn bg-white text-gray-800 shadow hover:bg-gray-50"
+            href="/blog"
+          >
+            Read the blog
+          </a>
+          <a
+            class="btn bg-white text-gray-800 shadow hover:bg-gray-50"
+            href="/about"
+          >
+            About me
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 </Layout>
