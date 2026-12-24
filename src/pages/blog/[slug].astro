@@ -1,37 +1,211 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import postPrefixHtml from '../../fragments/post-prefix.html?raw';
-import postBodyHtml from '../../fragments/post-body.html?raw';
-import postBottomHtml from '../../fragments/post-bottom.html?raw';
-import { posts } from '../../data/posts';
+import { posts, site } from '../../data/posts';
 
 export function getStaticPaths() {
-  return posts.map((post) => ({
+  const sorted = [...posts].sort((a, b) =>
+    b.dateISO.localeCompare(a.dateISO)
+  );
+
+  return sorted.map((post, index) => ({
     params: { slug: post.slug },
-    props: { post },
+    props: {
+      post,
+      newer: index > 0 ? sorted[index - 1] : null,
+      older: index < sorted.length - 1 ? sorted[index + 1] : null,
+    },
   }));
 }
 
-const { post } = Astro.props;
+const { post, newer, older } = Astro.props;
+const canonical = new URL(`/blog/${post.slug}/`, Astro.site);
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.title,
+  description: post.description,
+  datePublished: post.dateISO,
+  dateModified: post.dateISO,
+  author: {
+    '@type': 'Person',
+    name: post.author,
+    url: new URL('/about/', Astro.site).toString(),
+  },
+  publisher: {
+    '@type': 'Person',
+    name: site.name,
+    url: site.social.github,
+  },
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': canonical.toString(),
+  },
+  image: new URL(post.authorImage, Astro.site).toString(),
+  keywords: post.tags.join(', '),
+  articleSection: post.category,
+  timeRequired: `PT${post.readingMinutes}M`,
+};
 ---
 
-<Layout title={post.title} description={post.description}>
-  <Fragment set:html={postPrefixHtml} />
-  <h1 class="mb-5 text-5xl font-bold">{post.title}</h1>
-  <div class="flex items-center gap-3">
-    <img
-      class="rounded-full"
-      src={post.authorImage}
-      width="32"
-      height="32"
-      alt={post.author}
-    />
-    <div class="text-sm text-gray-500">
-      {post.author} · <span class="text-gray-700"
-        ><time datetime={post.dateISO}>{post.dateDisplay}</time></span
-      >
+<Layout
+  title={`${post.title} — León Alvarez`}
+  description={post.description}
+  ogType="article"
+  publishedTime={`${post.dateISO}T09:00:00Z`}
+  image={post.authorImage}
+>
+  <section class="relative">
+    <div
+      class="pointer-events-none absolute left-1/2 top-0 -z-10 -translate-x-1/2 transform"
+      aria-hidden="true"
+    >
+      <img
+        alt=""
+        fetchpriority="high"
+        width="768"
+        height="438"
+        decoding="async"
+        class="max-w-none"
+        src="/media/stripes.39fe7903.svg"
+      />
     </div>
-  </div>
-  <Fragment set:html={postBodyHtml} />
-  <Fragment set:html={postBottomHtml} />
+    <div
+      class="pointer-events-none absolute -top-32 left-1/2 ml-[580px] -translate-x-1/2"
+      aria-hidden="true"
+    >
+      <div
+        class="h-80 w-80 rounded-full bg-gradient-to-tr from-blue-500 opacity-50 blur-[160px]"
+      >
+      </div>
+    </div>
+    <div
+      class="pointer-events-none absolute left-1/2 top-[420px] ml-[380px] -translate-x-1/2"
+      aria-hidden="true"
+    >
+      <div
+        class="h-80 w-80 rounded-full bg-gradient-to-tr from-blue-500 to-gray-900 opacity-50 blur-[160px]"
+      >
+      </div>
+    </div>
+    <div
+      class="pointer-events-none absolute left-1/2 top-[640px] -ml-[300px] -translate-x-1/2"
+      aria-hidden="true"
+    >
+      <div
+        class="h-80 w-80 rounded-full bg-gradient-to-tr from-blue-500 to-gray-900 opacity-50 blur-[160px]"
+      >
+      </div>
+    </div>
+
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="mx-auto max-w-3xl pb-12 pt-16 md:pb-20 md:pt-24">
+        <article>
+          <header class="article-header">
+            <div class="mb-6">
+              <a
+                class="text-sm font-medium text-blue-500 transition-colors hover:text-blue-600"
+                href="/blog/"
+              >
+                <span class="tracking-normal text-blue-300">&lt;-</span> Back to
+                blog
+              </a>
+            </div>
+
+            <div class="mb-4 flex flex-wrap items-center gap-2">
+              <span class="blog-card__category">{post.category}</span>
+              <span class="blog-card__meta">
+                {post.readingMinutes} min read
+              </span>
+            </div>
+
+            <h1 class="mb-5 text-4xl font-bold sm:text-5xl">{post.title}</h1>
+            <p class="mb-6 text-lg text-gray-600">{post.description}</p>
+
+            <div class="flex items-center gap-3">
+              <img
+                class="rounded-full"
+                src={post.authorImage}
+                width="32"
+                height="32"
+                alt=""
+              />
+              <div class="text-sm text-gray-500">
+                {post.author} ·{' '}
+                <time datetime={post.dateISO}>{post.dateDisplay}</time>
+              </div>
+            </div>
+
+            <div class="article-tags" aria-label="Tags">
+              {
+                post.tags.map((tag) => (
+                  <span class="article-tag">{tag}</span>
+                ))
+              }
+            </div>
+          </header>
+
+          <div
+            class="prose max-w-none text-gray-700 prose-headings:scroll-mt-24 prose-headings:font-bold prose-headings:text-gray-900 prose-a:font-medium prose-a:text-blue-500 prose-a:no-underline hover:prose-a:underline prose-blockquote:border-l-2 prose-blockquote:border-gray-300 prose-blockquote:pl-4 prose-blockquote:font-medium prose-blockquote:italic prose-blockquote:text-gray-900 prose-strong:font-medium prose-strong:text-gray-900 prose-code:rounded prose-code:bg-gray-100 prose-code:px-1 prose-code:py-0.5 prose-code:font-mono prose-code:text-gray-900 prose-code:before:content-[''] prose-code:after:content-[''] prose-pre:border prose-pre:border-gray-700 prose-pre:bg-gray-900 prose-blockquote:xl:-ml-4"
+          >
+            <Fragment set:html={post.content} />
+          </div>
+
+          <footer class="article-footer">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <p class="text-sm text-gray-600">
+                Written by{' '}
+                <a
+                  class="font-medium text-blue-600 hover:underline"
+                  href="/about/"
+                >
+                  {post.author}
+                </a>{' '}
+                · <a
+                  class="font-medium text-blue-600 hover:underline"
+                  href={`mailto:${site.email}?subject=${encodeURIComponent(`Re: ${post.title}`)}`}
+                >
+                  Reply by email
+                </a>
+              </p>
+              <a
+                class="text-sm font-medium text-blue-500 transition-colors hover:text-blue-600"
+                href="/blog/"
+              >
+                All articles
+              </a>
+            </div>
+
+            {
+              (newer || older) && (
+                <nav class="article-nav" aria-label="More articles">
+                  {older ? (
+                    <a class="article-nav__link" href={`/blog/${older.slug}/`}>
+                      <span class="article-nav__label">← Older post</span>
+                      <span class="article-nav__title">{older.title}</span>
+                    </a>
+                  ) : (
+                    <span />
+                  )}
+                  {newer ? (
+                    <a
+                      class="article-nav__link article-nav__link--next"
+                      href={`/blog/${newer.slug}/`}
+                    >
+                      <span class="article-nav__label">Newer post →</span>
+                      <span class="article-nav__title">{newer.title}</span>
+                    </a>
+                  ) : (
+                    <span />
+                  )}
+                </nav>
+              )
+            }
+          </footer>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 </Layout>
