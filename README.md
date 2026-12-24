@@ -36,4 +36,21 @@ npm run dev
 npm run build
 ```
 
-The static output is generated in `dist/` and deployed by Netlify.
+The static output is generated in `dist/`.
+
+## Deployment
+
+The site is fully static and can be deployed to any host. Node 24 is pinned in
+`.nvmrc` and `package.json` (`engines.node`); Astro requires Node `>=22.23.4`.
+
+- **Vercel** — import this repository, let it detect Astro (or set framework to
+  Astro), build command `npm run build`, output directory `dist`.
+- **Netlify** — connect the repository; `netlify.toml` sets the build command
+  and publish directory to `dist`.
+- **Cloudflare Pages** — connect the repository with build command
+  `npm run build` and output directory `dist`, or deploy the built output with
+  `npx wrangler pages deploy dist`.
+
+DNS for `ladc.dev` is managed at Cloudflare (`nicolas.ns.cloudflare.com`,
+`ursula.ns.cloudflare.com`). Requests for the apex and `www` hostnames are
+proxied through Cloudflare to the Vercel project serving the site.
