@@ -1,0 +1,462 @@
+:root {
+  --site-blue: #2563eb;
+  --site-blue-dark: #1d4ed8;
+  --site-ink: #111827;
+  --site-muted: #4b5563;
+  --site-line: rgba(229, 231, 235, 0.85);
+}
+
+html {
+  scroll-padding-top: 5.5rem;
+}
+
+.skip-link {
+  position: fixed;
+  top: -4.5rem;
+  left: 1rem;
+  z-index: 100;
+  border-radius: 0.5rem;
+  background: var(--site-ink);
+  color: #fff;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(17, 24, 39, 0.25);
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+  outline: 2px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--site-line);
+  background: rgba(249, 250, 251, 0.86);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  backdrop-filter: saturate(180%) blur(14px);
+}
+
+.site-header__inner {
+  margin: 0 auto;
+  display: flex;
+  max-width: 72rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 1rem;
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: 0.5rem;
+  color: var(--site-ink);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  outline: none;
+}
+
+.site-brand:focus-visible {
+  box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.9);
+}
+
+.site-brand__avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  object-fit: cover;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.18);
+}
+
+.site-brand__name {
+  font-size: 0.95rem;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.site-nav__link {
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.7rem;
+  color: var(--site-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  outline: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.site-nav__link:hover {
+  background: #f3f4f6;
+  color: var(--site-ink);
+}
+
+.site-nav__link:focus-visible {
+  box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.9);
+}
+
+.site-nav__link.is-active {
+  background: #eff6ff;
+  color: var(--site-blue);
+}
+
+.site-nav__cta {
+  margin-left: 0.4rem;
+  border-radius: 9999px;
+  background: linear-gradient(to top, var(--site-blue), #3b82f6);
+  padding: 0.48rem 0.95rem;
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.22);
+  outline: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.site-nav__cta:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+  box-shadow: 0 9px 18px rgba(37, 99, 235, 0.28);
+}
+
+.site-nav__cta:focus-visible {
+  box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.9);
+}
+
+@media (max-width: 639px) {
+  .site-header__inner {
+    padding: 0.6rem 0.75rem;
+  }
+
+  .site-nav__link {
+    padding: 0.4rem 0.5rem;
+    font-size: 0.8125rem;
+  }
+
+  .site-nav__cta {
+    margin-left: 0.15rem;
+    padding: 0.42rem 0.7rem;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .site-brand__name {
+    display: none;
+  }
+}
+
+/* Blog */
+.blog-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.blog-filter {
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  background: #fff;
+  padding: 0.5rem 0.85rem;
+  color: #1f2937;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.1;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.08);
+  outline: none;
+  transition: background-color 0.15s ease, color 0.15s ease, padding 0.15s ease,
+    transform 0.15s ease;
+}
+
+.blog-filter:hover {
+  background: #f9fafb;
+}
+
+.blog-filter:focus-visible {
+  box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.9);
+}
+
+.blog-filter.is-active {
+  background: #1f2937;
+  color: #e5e7eb;
+}
+
+.blog-filter__count {
+  margin-left: 0.35rem;
+  opacity: 0.55;
+  font-variant-numeric: tabular-nums;
+}
+
+.blog-list {
+  border-left: 1px solid #e5e7eb;
+}
+
+.blog-card[hidden] {
+  display: none;
+}
+
+.blog-card__category {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  background: #eff6ff;
+  padding: 0.2rem 0.6rem;
+  color: var(--site-blue-dark);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.blog-card__title a {
+  color: var(--site-ink);
+  text-decoration: none;
+}
+
+.blog-card__title a:hover {
+  text-decoration: underline;
+}
+
+.blog-card__meta {
+  color: #6b7280;
+  font-size: 0.8125rem;
+}
+
+.blog-empty {
+  margin-top: 2rem;
+  border: 1px dashed #d1d5db;
+  border-radius: 0.75rem;
+  padding: 2rem;
+  text-align: center;
+  color: #6b7280;
+}
+
+/* Article */
+.article-header {
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 2rem;
+  padding-bottom: 1.75rem;
+}
+
+.article-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.article-tag {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  background: #f3f4f6;
+  padding: 0.25rem 0.65rem;
+  color: #374151;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.article-footer {
+  margin-top: 2.5rem;
+  border-top: 1px solid #e5e7eb;
+  padding-top: 1.5rem;
+}
+
+.article-nav {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 2rem;
+}
+
+.article-nav__link {
+  display: block;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  padding: 0.9rem 1rem;
+  color: var(--site-ink);
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.article-nav__link:hover {
+  border-color: #bfdbfe;
+  background: #f8fafc;
+}
+
+.article-nav__link--next {
+  text-align: right;
+}
+
+.article-nav__label {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: #6b7280;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.article-nav__title {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.anchor-link {
+  text-decoration: none;
+  opacity: 0.5;
+  margin-left: 0.4rem;
+  font-weight: 400;
+}
+
+.anchor-link::after {
+  content: "#";
+}
+
+@media (max-width: 639px) {
+  .article-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .article-nav__link--next {
+    text-align: left;
+  }
+}
+
+@media print {
+  .site-header,
+  .site-footer,
+  .skip-link,
+  .article-nav {
+    display: none !important;
+  }
+}
+
+/* Small layout helpers used by the refreshed pages.
+   The legacy compiled stylesheet only contains the utilities the old
+   templates used, so new pages declare the few extras they rely on here. */
+.max-w-xl {
+  max-width: 36rem;
+}
+
+.max-w-4xl {
+  max-width: 56rem;
+}
+
+.uppercase {
+  text-transform: uppercase;
+}
+
+.mt-0\.5 {
+  margin-top: 0.125rem;
+}
+
+.mt-14 {
+  margin-top: 3.5rem;
+}
+
+.py-14 {
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+}
+
+.py-16 {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+.py-24 {
+  padding-top: 6rem;
+  padding-bottom: 6rem;
+}
+
+.space-y-4 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 1rem;
+}
+
+.space-y-5 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 1.25rem;
+}
+
+.bg-blue-500\/20 {
+  background-color: rgba(59, 130, 246, 0.2);
+}
+
+.bg-white\/60 {
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+.border-gray-200\/70 {
+  border-color: rgba(229, 231, 235, 0.7);
+}
+
+.tracking-\[0\.18em\] {
+  letter-spacing: 0.18em;
+}
+
+@media (min-width: 640px) {
+  .sm\:text-5xl {
+    font-size: 3rem;
+    line-height: 1;
+  }
+}
+
+@media (min-width: 768px) {
+  .md\:grid-cols-12 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .md\:gap-12 {
+    gap: 3rem;
+  }
+
+  .md\:col-span-4 {
+    grid-column: span 4 / span 4;
+  }
+
+  .md\:col-span-5 {
+    grid-column: span 5 / span 5;
+  }
+
+  .md\:col-span-7 {
+    grid-column: span 7 / span 7;
+  }
+
+  .md\:col-span-8 {
+    grid-column: span 8 / span 8;
+  }
+
+  .md\:pt-24 {
+    padding-top: 6rem;
+  }
+
+  .md\:py-24 {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+
+  .md\:py-32 {
+    padding-top: 8rem;
+    padding-bottom: 8rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lg\:col-span-3 {
+    grid-column: span 3 / span 3;
+  }
+}
